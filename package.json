@@ -1,0 +1,22 @@
+{
+  "name": "ghost-player",
+  "version": "1.0.0",
+  "description": "Aplicacion web minimalista para reproducir canciones MP3 mediante codigos temporales.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "mp3",
+    "temporary-codes"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.22.2"
+  }
+}

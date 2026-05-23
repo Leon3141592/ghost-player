@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghost Player</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="player-card" aria-label="Ghost Player">
+        <div class="brand">
+          <span class="signal" aria-hidden="true"></span>
+          <p>radio fantasma</p>
+          <a href="/admin.html">subir audio</a>
+        </div>
+
+        <h1>Ghost Player</h1>
+        <p class="subtitle">Ingresa tu codigo temporal para abrir una transmision privada.</p>
+
+        <form id="codeForm" class="code-form">
+          <label for="codeInput">Codigo</label>
+          <div class="input-row">
+            <input
+              id="codeInput"
+              name="code"
+              type="text"
+              placeholder="GHOST-4821"
+              autocomplete="one-time-code"
+              required
+            />
+            <button type="submit">Escuchar</button>
+          </div>
+        </form>
+
+        <div id="status" class="status" role="status" aria-live="polite">
+          Esperando senal...
+        </div>
+
+        <audio id="audioPlayer" controls preload="none">
+          Tu navegador no soporta audio HTML5.
+        </audio>
+
+        <div class="meta-grid">
+          <div>
+            <span>Usos</span>
+            <strong id="usesCounter">--</strong>
+          </div>
+          <div>
+            <span>Expira</span>
+            <strong id="expiresAt">--</strong>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

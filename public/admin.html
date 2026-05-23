@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ghost Player Admin</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell admin-shell">
+      <section class="player-card admin-card" aria-label="Subir audio">
+        <div class="brand">
+          <span class="signal" aria-hidden="true"></span>
+          <p>panel privado</p>
+          <a href="/">escuchar</a>
+        </div>
+
+        <h1>Subir MP3</h1>
+        <p class="subtitle">Carga una cancion, define cuantas reproducciones permite y recibe una clave con link.</p>
+
+        <form id="uploadForm" class="code-form upload-form">
+          <label for="adminKeyInput">Clave admin</label>
+          <input id="adminKeyInput" name="adminKey" type="password" placeholder="Solo si el servidor la pide" />
+
+          <label for="titleInput">Nombre</label>
+          <input id="titleInput" name="title" type="text" placeholder="Sesion privada" maxlength="80" />
+
+          <label for="fileInput">Archivo MP3</label>
+          <input id="fileInput" name="audio" type="file" accept="audio/mpeg,.mp3" required />
+
+          <div class="form-grid">
+            <div>
+              <label for="playsInput">Reproducciones</label>
+              <input id="playsInput" name="maxPlays" type="number" min="1" max="999" value="3" required />
+            </div>
+            <div>
+              <label for="ttlInput">Horas activo</label>
+              <input id="ttlInput" name="ttlHours" type="number" min="1" max="8760" value="24" required />
+            </div>
+          </div>
+
+          <button type="submit">Generar clave</button>
+        </form>
+
+        <div id="uploadStatus" class="status" role="status" aria-live="polite">
+          Esperando archivo...
+        </div>
+
+        <section id="resultBox" class="result-box" hidden>
+          <span>Clave</span>
+          <strong id="generatedCode">--</strong>
+          <span>Link</span>
+          <div class="link-row">
+            <input id="generatedLink" type="text" readonly />
+            <button id="copyButton" type="button">Copiar</button>
+          </div>
+        </section>
+
+        <section class="list-panel" aria-label="Audios activos">
+          <div class="list-title">
+            <span>Activos</span>
+            <button id="refreshButton" type="button">Actualizar</button>
+          </div>
+          <div id="codesList" class="codes-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
